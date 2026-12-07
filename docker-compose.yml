@@ -7,7 +7,6 @@ services:
       SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
-      SPRING_JPA_HIBERNATE_DDL_AUTO: "update"
       ZENSTAGE_OAUTH_URL: ${ZENSTAGE_OAUTH_URL} # for keycloak sso
       # for different providers configure that endpoints:
       # SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_EXTERNAL_AUTHORIZATION_URI
@@ -19,8 +18,6 @@ services:
       SPRING_SECURITY_OAUTH2_CLIENT_PROVIDER_EXTERNAL_USER_NAME_ATTRIBUTE: "sub"
     ports:
       - "8080:8080"
-    volumes:
-      - ./zenstage:/data
   # run all importer pods as cron job (intervals 15-60 minutes)
   importer-gitlab:
     image: zenstage/importer:rc
@@ -29,6 +26,8 @@ services:
       ZENSTAGE_IMPORT: "gitlab"
       ZENSTAGE_URL: "http://zenstage:8080/api/v1"
       ZENSTAGE_API_TOKEN: ${ZENSTAGE_API_TOKEN}
+      #ZS_PROJ_* for mapping gitlab namespaces as zenstage project
+      # exaples: gitlab_ns:zs_project_id
       ZS_PROJ_ZS: zen_stage:zenstage
       ZS_PROJ_DEMO: zen_stage_demo:zenstage_demo
       CI_API_V4_URL: ${CI_API_V4_URL}
