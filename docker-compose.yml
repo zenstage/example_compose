@@ -40,7 +40,18 @@ services:
       ZENSTAGE_URL: "http://zenstage:8080/api/v1"
       ZENSTAGE_API_TOKEN: ${ZENSTAGE_API_TOKEN}
       JIRA_BASE_URL: ${JIRA_BASE_URL}
-      JIRA_PROJECT_KEYS: ZENSTAGE
+      # Jira account credentials (a dedicated service/bot account is recommended):
+      # Option A (Jira Cloud): account email address
+      # Option B (Jira Server/Data Center): login / username
       JIRA_EMAIL: ${JIRA_EMAIL}
+      # Jira authentication secret (uses the same Basic Auth username:secret format):
+      # Option A (Jira Cloud): Jira API token
+      # Option B (Jira Server/Data Center): account password
       JIRA_API_TOKEN: ${JIRA_API_TOKEN}
+      # List of Jira issue statuses to ignore during import
       JIRA_EXCLUDED_STATUS: "Cancelled"
+      # Jira issue types to fetch
+      JIRA_EXPECTED_TYPES: "Opus,Epic,Story,Task,Sub-Task,Defect,Production defect"
+      # Mapping of Jira project keys to ZenStage project IDs
+      # Format: jira_key:zenstage_project_id
+      JIRA_ZS_MAPPING: "jiraKey1:zsProject1;jiraKey2:zsProject2;jiraKey3:zsProject3"
